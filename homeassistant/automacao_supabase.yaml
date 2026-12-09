@@ -22,28 +22,28 @@ conditions: []
 variables:
   salas:
     - sala: barberario
-      temperatura: sensor.smart_ir_with_t_h_sensor_3_temperature
-      umidade: sensor.smart_ir_with_t_h_sensor_3_humidity
+      temperatura: sensor.smart_ir_with_t_h_sensor_3_temperatura
+      umidade: sensor.smart_ir_with_t_h_sensor_3_umidade
       aquecedor: ""
       umidificador: ""
     - sala: aedes_wolb
-      temperatura: sensor.cont_sala_teste_temperature
-      umidade: sensor.cont_sala_teste_humidity
+      temperatura: sensor.cont_sala_teste_temperatura
+      umidade: sensor.cont_sala_teste_umidade
       aquecedor: switch.ekaza_COMPLETE_AQUI_socket_1
       umidificador: switch.umidificador_sala_teste_socket_1
     - sala: infectorio
-      temperatura: sensor.controle_infec_mosquito_temperature
-      umidade: sensor.controle_infec_mosquito_humidity
+      temperatura: sensor.controle_infec_mosquito_temperatura
+      umidade: sensor.controle_infec_mosquito_umidade
       aquecedor: ""
       umidificador: switch.umidificador_infectorio_socket_1
     - sala: aedes_red
-      temperatura: sensor.controle_inset_red_temperature
-      umidade: sensor.controle_inset_red_humidity
+      temperatura: sensor.controle_inset_red_temperatura
+      umidade: sensor.controle_inset_red_umidade
       aquecedor: ""
       umidificador: ""
     - sala: aedes_white
-      temperatura: sensor.controle_inset_white_temperature
-      umidade: sensor.controle_inset_white_humidity
+      temperatura: sensor.controle_inset_white_temperatura
+      umidade: sensor.controle_inset_white_umidade
       aquecedor: ""
       umidificador: ""
 actions:
