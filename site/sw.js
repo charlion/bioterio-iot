@@ -2,7 +2,7 @@
 // Estratégia: guarda só os arquivos do próprio site (HTML, CSS, JS).
 // Os DADOS (Supabase) nunca são guardados em cache: sempre vêm da rede,
 // para nunca mostrar um valor velho como se fosse atual.
-const CACHE = "bioterio-v1";
+const CACHE = "bioterio-v2";
 const ARQUIVOS = [
   "./", "./index.html", "./style.css", "./app.js", "./config.js",
   "./manifest.webmanifest", "./icons/icon-192.png",

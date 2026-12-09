@@ -225,7 +225,7 @@
       label: s.nome, salaId: s.id,
       data: serie(porSala[s.id] || [], campo),
       borderColor: corDaSala(s.id), backgroundColor: corDaSala(s.id),
-      borderWidth: 1.6, pointRadius: 0, pointHitRadius: 6, spanGaps: false, tension: 0,
+      borderWidth: 1.6, pointRadius: raioPonto, pointHitRadius: 6, spanGaps: false, tension: 0,
       hidden: !estado.visiveis.has(s.id),
     }));
 
@@ -241,6 +241,15 @@
       g[k].options.scales.x.max = fim.getTime();
       g[k].update("none");
     }
+  }
+
+  // Ponto isolado (sem vizinho com valor) não forma linha; desenha uma bolinha
+  // para ele não sumir (ex.: primeira leitura, ou leitura solta entre lacunas).
+  function raioPonto(ctx) {
+    const d = ctx.dataset.data, i = ctx.dataIndex;
+    if (!d[i] || d[i].y === null) return 0;
+    const temViz = (j) => d[j] && d[j].y !== null;
+    return temViz(i - 1) || temViz(i + 1) ? 0 : 3;
   }
 
   function faixa(min, max, alvo) {
