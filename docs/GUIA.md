@@ -97,3 +97,11 @@ Como o login funciona por baixo: o site envia e-mail + senha ao Supabase Auth, q
 - **Mudar a faixa ideal de uma sala:** Table Editor → `salas` → edite `temp_min`, `temp_alvo`, `temp_max`, `umid_min`, `umid_max`. O site usa a faixa da primeira sala para desenhar a área verde; os cartões usam a faixa de cada sala.
 - **Ver espaço usado:** Project Settings → Usage (limite do plano Free: 500 MB).
 - **Backup:** o plano Free não tem backup automático. Exporte periodicamente pelo próprio site (CSV) ou pelo Table Editor.
+
+## Importar o histórico da planilha Google (feito uma vez, em 09/12/2026)
+
+1. Rode [`supabase/02_origem_e_limpeza.sql`](../supabase/02_origem_e_limpeza.sql) no SQL Editor. Ele cria a coluna `origem` e apaga as leituras de teste vazias.
+2. Baixe a planilha em CSV e converta para o formato longo, uma linha por sala, com as colunas `medido_em,sala,temperatura,umidade,aquecedor,umidificador,origem`.
+3. **Table Editor → leituras → Insert → Import data from CSV** e confirme.
+
+Valores de `origem`: `ha` (envio direto ao Supabase), `planilha` (envio real do HA para o Google Sheets, 24/11/2026 16:59 → 09/12/2026 17:00) e `reconstruido` (12/10 → 24/11/2026, reconstruído dos CSVs do HA repetindo o último valor conhecido; tratar como aproximação na análise).

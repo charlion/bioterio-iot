@@ -309,16 +309,16 @@
     try {
       const salas = [...estado.visiveis];
       const linhas = await buscarTudo(() => db.from("leituras")
-        .select("medido_em,sala,temperatura,umidade,aquecedor,umidificador")
+        .select("medido_em,sala,temperatura,umidade,aquecedor,umidificador,origem")
         .gte("medido_em", estado.inicio.toISOString()).lt("medido_em", estado.fim.toISOString())
         .in("sala", salas).order("medido_em").order("id"));
       const nome = Object.fromEntries(estado.salas.map((s) => [s.id, s.nome]));
       const dec = (v) => (v === null ? "" : String(v).replace(".", ","));
       const bool = (v) => (v === null ? "" : v ? "ligado" : "desligado");
-      const csv = ["data;hora;sala;temperatura_C;umidade_pct;aquecedor;umidificador"]
+      const csv = ["data;hora;sala;temperatura_C;umidade_pct;aquecedor;umidificador;origem"]
         .concat(linhas.map((l) => {
           const d = new Date(l.medido_em);
-          return [fmtCsvData.format(d), fmtCsvHora.format(d), nome[l.sala] || l.sala, dec(l.temperatura), dec(l.umidade), bool(l.aquecedor), bool(l.umidificador)].join(";");
+          return [fmtCsvData.format(d), fmtCsvHora.format(d), nome[l.sala] || l.sala, dec(l.temperatura), dec(l.umidade), bool(l.aquecedor), bool(l.umidificador), l.origem || ""].join(";");
         })).join("\r\n");
       const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }); // BOM: acentos certos no Excel
       const a = document.createElement("a");

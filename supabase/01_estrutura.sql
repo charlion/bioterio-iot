@@ -55,7 +55,8 @@ create table if not exists public.leituras (
   temperatura   numeric(4,1),   -- °C   (vazio = sensor indisponível)
   umidade       numeric(4,1),   -- % UR (vazio = sensor indisponível)
   aquecedor     boolean,        -- true = ligado; vazio = sala sem aquecedor/indisponível
-  umidificador  boolean
+  umidificador  boolean,
+  origem        text not null default 'ha'  -- ha | planilha | reconstruido (ver 02_origem_e_limpeza.sql)
 );
 
 -- Índices: deixam rápidas as consultas "última leitura de cada sala"
