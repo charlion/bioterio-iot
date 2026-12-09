@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se usar este sistema, cite-o como abaixo."
+title: "Biotério IoT: monitoramento de temperatura e umidade em salas de criação de insetos (Home Assistant, Supabase e PWA)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-09"
+repository-code: "https://github.com/charlion/bioterio-iot"
+url: "https://charlion.github.io/bioterio-iot/"
+authors:
+  - family-names: "Oliveira"
+    given-names: "Charlion Cosme de"
+    affiliation: "Instituto de Bioquímica Médica Leopoldo de Meis, Universidade Federal do Rio de Janeiro (IBqM-LM/UFRJ)"
+keywords:
+  - IoT
+  - Home Assistant
+  - Supabase
+  - insetário
+  - biotério
+  - Aedes aegypti
+  - Rhodnius prolixus
+abstract: >-
+  Sistema de monitoramento contínuo de temperatura e umidade das salas de
+  criação de Aedes aegypti, Aedes aegypti com Wolbachia e Rhodnius prolixus do
+  Laboratório de Bioquímica de Artrópodes Hematófagos (IBqM-LM/UFRJ). Sensores
+  Tuya integrados ao Home Assistant enviam leituras a cada 5 minutos para um
+  banco Postgres (Supabase) com Row Level Security; um site estático instalável
+  (PWA) exibe valores atuais, gráficos com faixas ideais, estado dos atuadores,
+  alerta de ausência de dados e exportação CSV. Produto técnico do Mestrado
+  Profissional em Ensino, Gestão e Difusão em Biociências (MP-EGeD/UFRJ).

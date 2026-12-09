@@ -49,6 +49,19 @@ Por que assim:
 
 Ficam dentro do repositório (e não num CDN) para o app funcionar mesmo que um CDN externo saia do ar ou seja bloqueado pela rede da universidade.
 
+## Como replicar em outro local
+
+1. Siga o [docs/GUIA.md](docs/GUIA.md): criar um projeto Supabase, rodar `supabase/01_estrutura.sql` e `supabase/02_origem_e_limpeza.sql`, gerar o token do HA.
+2. Ajuste a tabela `salas` (nomes, faixas ideais, quais têm aquecedor/umidificador) e a lista `salas:` em `homeassistant/automacao_supabase.yaml` com os `entity_id` do seu Home Assistant.
+3. Faça um fork deste repositório, preencha `site/config.js` com a URL e a publishable key do seu projeto e ative o GitHub Pages (Source: GitHub Actions).
+4. Crie os usuários em Authentication → Users e desligue o cadastro aberto.
+
+Nenhum segredo fica no repositório: o token do HA e a senha do banco ficam só no `secrets.yaml` do HA e num gerenciador de senhas.
+
+## Como citar
+
+Use o botão **"Cite this repository"** do GitHub (gerado a partir de `CITATION.cff`) e indique a versão usada.
+
 ## Limitações conhecidas
 
 - Plano gratuito do Supabase: 500 MB de banco (estimativa: ~80–100 MB/ano para 5 salas a cada 5 min), sem backup automático, e o projeto é pausado após 7 dias sem atividade (o envio do HA a cada 5 min evita isso, exceto se o HA ficar uma semana fora).
