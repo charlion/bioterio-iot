@@ -29,7 +29,7 @@ variables:
     - sala: aedes_wolb
       temperatura: sensor.cont_sala_teste_temperatura
       umidade: sensor.cont_sala_teste_umidade
-      aquecedor: switch.ekaza_COMPLETE_AQUI_socket_1
+      aquecedor: switch.ekaza_tomada_inteligente_plug_play_20a_2_socket_1
       umidificador: switch.umidificador_sala_teste_socket_1
     - sala: infectorio
       temperatura: sensor.controle_infec_mosquito_temperatura
