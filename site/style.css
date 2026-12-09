@@ -1,0 +1,86 @@
+:root {
+  --verde: #0f5132;
+  --ok: #198754;
+  --alerta: #b02a37;
+  --aviso: #997404;
+  --fundo: #f4f6f5;
+  --texto: #1d2321;
+  --sutil: #5c6763;
+  --borda: #dfe5e2;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 0 env(safe-area-inset-bottom); }
+[hidden] { display: none !important; }
+
+.topo {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--verde); color: #fff; padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+.marca { display: flex; gap: 10px; align-items: center; }
+.marca img { border-radius: 6px; }
+.marca small { display: block; opacity: .8; font-size: .75rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 12px; }
+.cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.sutil { color: var(--sutil); font-size: .85rem; }
+h1 { margin-top: 0; }
+h2 { font-size: 1rem; margin: 20px 0 6px; }
+
+.login { max-width: 380px; margin-top: 40px; }
+.login label { display: block; margin-bottom: 12px; font-size: .9rem; }
+.login input { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid var(--borda); border-radius: 8px; margin-top: 4px; }
+.erro { color: var(--alerta); min-height: 1.2em; }
+
+.btn, .btn-sec, .botoes-periodo button {
+  font: inherit; cursor: pointer; border-radius: 8px; padding: 8px 14px; border: 1px solid var(--verde);
+}
+.btn { background: var(--verde); color: #fff; }
+.btn-sec { background: #fff; color: var(--verde); }
+.topo .btn-sec { border-color: #fff; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.status { padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
+.status.ok { background: #d1e7dd; color: #0a3622; }
+.status.offline { background: #f8d7da; color: #58151c; }
+
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.sala { background: #fff; border: 1px solid var(--borda); border-left: 6px solid var(--cor, #888); border-radius: 10px; padding: 10px 12px; }
+.sala h3 { margin: 0 0 6px; font-size: .95rem; }
+.sala .valores { display: flex; gap: 14px; align-items: baseline; }
+.sala .v { font-size: 1.5rem; font-weight: 700; }
+.sala .v small { font-size: .8rem; font-weight: 400; }
+.v.dentro { color: var(--ok); }
+.v.fora { color: var(--alerta); }
+.v.sem { color: var(--sutil); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.chip { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #e9ecef; }
+.chip.on { background: #fff3cd; color: #664d03; }
+.sala .hora { font-size: .75rem; color: var(--sutil); margin-top: 6px; }
+
+.barra-periodo { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: end; }
+.botoes-periodo { display: flex; gap: 6px; flex-wrap: wrap; }
+.botoes-periodo button { background: #fff; color: var(--verde); padding: 6px 12px; }
+.botoes-periodo button.ativo { background: var(--verde); color: #fff; }
+.periodo-livre { display: flex; gap: 6px; flex-wrap: wrap; align-items: end; font-size: .8rem; }
+.periodo-livre input { display: block; font: inherit; padding: 5px; border: 1px solid var(--borda); border-radius: 6px; }
+
+.filtro-salas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: .85rem; }
+.filtro-salas label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.filtro-salas .bolinha { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.grafico { position: relative; height: 300px; background: #fff; }
+.grafico.baixo { height: 180px; }
+.legenda-faixa { font-size: .8rem; color: var(--sutil); margin: 4px 0 0; }
+.faixa { display: inline-block; width: 18px; height: 10px; background: rgba(25,135,84,.15); border: 1px solid rgba(25,135,84,.4); vertical-align: middle; }
+
+.acoes { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.rodape { text-align: center; padding: 8px 16px 24px; }
+
+@media (max-width: 600px) {
+  .grafico { height: 240px; }
+  .sala .v { font-size: 1.3rem; }
+}

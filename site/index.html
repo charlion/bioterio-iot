@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Biotério IoT — IBqM/UFRJ</title>
+  <meta name="description" content="Temperatura e umidade das salas de criação de insetos do IBqM/UFRJ">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <div>
+        <strong>Biotério IoT</strong>
+        <small>Bioquímica de Artrópodes Hematófagos · IBqM/UFRJ</small>
+      </div>
+    </div>
+    <button id="btn-sair" class="btn-sec" hidden>Sair</button>
+  </header>
+
+  <!-- Tela de login -->
+  <main id="tela-login" class="cartao login" hidden>
+    <h1>Entrar</h1>
+    <p class="sutil">Acesso restrito à equipe do laboratório.</p>
+    <form id="form-login">
+      <label>E-mail <input type="email" id="email" autocomplete="username" required></label>
+      <label>Senha <input type="password" id="senha" autocomplete="current-password" required minlength="6"></label>
+      <button type="submit" class="btn">Entrar</button>
+      <p id="erro-login" class="erro" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <main id="tela-painel" hidden>
+    <div id="status" class="status" role="status">Carregando…</div>
+
+    <section id="cartoes" class="cartoes" aria-label="Leituras atuais"></section>
+
+    <section class="cartao">
+      <div class="barra-periodo">
+        <div class="botoes-periodo" role="group" aria-label="Período">
+          <button data-horas="6">6 h</button>
+          <button data-horas="24" class="ativo">24 h</button>
+          <button data-horas="168">7 dias</button>
+          <button data-horas="720">30 dias</button>
+        </div>
+        <div class="periodo-livre">
+          <label>De <input type="datetime-local" id="inicio"></label>
+          <label>Até <input type="datetime-local" id="fim"></label>
+          <button id="btn-aplicar" class="btn-sec">Aplicar</button>
+        </div>
+      </div>
+      <div id="filtro-salas" class="filtro-salas" aria-label="Salas exibidas"></div>
+      <p id="info-agregacao" class="sutil"></p>
+
+      <h2>Temperatura (°C)</h2>
+      <div class="grafico"><canvas id="g-temp"></canvas></div>
+      <p class="legenda-faixa"><span class="faixa"></span> faixa ideal 27–29 °C · linha tracejada = alvo 28 °C</p>
+
+      <h2>Umidade relativa (%)</h2>
+      <div class="grafico"><canvas id="g-umid"></canvas></div>
+      <p class="legenda-faixa"><span class="faixa"></span> faixa ideal 70–80 % UR</p>
+
+      <h2>Atuadores (% do tempo ligado)</h2>
+      <div class="grafico baixo"><canvas id="g-atu"></canvas></div>
+
+      <div class="acoes">
+        <button id="btn-csv" class="btn">Baixar CSV do período</button>
+        <span id="csv-status" class="sutil"></span>
+      </div>
+    </section>
+
+    <footer class="rodape sutil">
+      Dados enviados pelo Home Assistant a cada 5 min. Lacunas nos gráficos = períodos sem dados
+      (HA, internet ou sensor fora do ar), nunca interpoladas.
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="vendor/chartjs-plugin-annotation.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

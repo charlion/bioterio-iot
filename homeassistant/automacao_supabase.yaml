@@ -1,0 +1,89 @@
+# =====================================================================
+# Automação: Biotério — envio para Supabase (5 min)
+# No HA: Configurações > Automações > Criar automação > ⋮ > Editar em YAML
+# e cole tudo abaixo.
+#
+# ATENÇÃO: confira os entity_id da lista "salas". Copie-os da sua
+# automação do Google Sheets ("Biotério: envio para planilha Google"),
+# que já usa os sensores certos. Os nomes abaixo seguem o padrão
+# dos dispositivos, mas o final (_temperature / _humidity / _switch_1)
+# pode ser diferente no seu HA.
+# Sala sem aquecedor/umidificador: deixe ""  (vazio).
+# =====================================================================
+alias: "Biotério: envio para Supabase (5 min)"
+description: >-
+  Envia temperatura, umidade e estado dos atuadores das 5 salas para o
+  Supabase (caminho B). Roda em paralelo com o envio para o Google Sheets.
+mode: single
+triggers:
+  - trigger: time_pattern
+    minutes: "/5"
+conditions: []
+variables:
+  salas:
+    - sala: barberario
+      temperatura: sensor.smart_ir_with_t_h_sensor_3_temperature
+      umidade: sensor.smart_ir_with_t_h_sensor_3_humidity
+      aquecedor: ""
+      umidificador: ""
+    - sala: aedes_wolb
+      temperatura: sensor.cont_sala_teste_temperature
+      umidade: sensor.cont_sala_teste_humidity
+      aquecedor: switch.ekaza_COMPLETE_AQUI_socket_1
+      umidificador: switch.umidificador_sala_teste_socket_1
+    - sala: infectorio
+      temperatura: sensor.controle_infec_mosquito_temperature
+      umidade: sensor.controle_infec_mosquito_humidity
+      aquecedor: ""
+      umidificador: switch.umidificador_infectorio_socket_1
+    - sala: aedes_red
+      temperatura: sensor.controle_inset_red_temperature
+      umidade: sensor.controle_inset_red_humidity
+      aquecedor: ""
+      umidificador: ""
+    - sala: aedes_white
+      temperatura: sensor.controle_inset_white_temperature
+      umidade: sensor.controle_inset_white_humidity
+      aquecedor: ""
+      umidificador: ""
+actions:
+  # 1) Monta a lista de leituras. Sensor indisponível vira null
+  #    (vazio no banco), nunca um número inventado.
+  - variables:
+      leituras: >-
+        {% set ns = namespace(l=[]) %}
+        {% set agora = now().isoformat() %}
+        {% for s in salas %}
+          {% set t = states(s.temperatura) %}
+          {% set u = states(s.umidade) %}
+          {% set aq = states(s.aquecedor) if s.aquecedor else 'none' %}
+          {% set um = states(s.umidificador) if s.umidificador else 'none' %}
+          {% set ns.l = ns.l + [{
+              'sala': s.sala,
+              'medido_em': agora,
+              'temperatura': t | float(none) if t | is_number else none,
+              'umidade': u | float(none) if u | is_number else none,
+              'aquecedor': (aq == 'on') if aq in ['on', 'off'] else none,
+              'umidificador': (um == 'on') if um in ['on', 'off'] else none
+          }] %}
+        {% endfor %}
+        {{ ns.l }}
+  # 2) Envia para o Supabase
+  - action: rest_command.supabase_registrar_leituras
+    data:
+      leituras: "{{ leituras }}"
+    response_variable: resposta
+    continue_on_error: true
+  # 3) Se o Supabase recusar, registra no log do HA (Configurações > Sistema > Logs)
+  - if:
+      - condition: template
+        value_template: "{{ resposta is not defined or resposta.status not in [200, 204] }}"
+    then:
+      - action: system_log.write
+        data:
+          level: warning
+          logger: bioterio.supabase
+          message: >-
+            Falha ao enviar para o Supabase: status
+            {{ resposta.status if resposta is defined else 'sem resposta' }}
+            {{ resposta.content if resposta is defined else '' }}

@@ -1,0 +1,24 @@
+# =====================================================================
+# Trecho para o configuration.yaml do Home Assistant
+# (cole no fim do arquivo; se já existir um bloco "rest_command:",
+#  coloque só o item "supabase_registrar_leituras" dentro dele)
+#
+# Por que rest_command?  É o jeito nativo do HA de fazer uma requisição
+# HTTP (aqui, um POST) para um serviço externo. A automação monta os
+# dados e chama esta ação a cada 5 minutos.
+# =====================================================================
+rest_command:
+  supabase_registrar_leituras:
+    # Endereço da função no Supabase (fica no secrets.yaml)
+    url: !secret supabase_rpc_url
+    method: POST
+    headers:
+      # Chave pública do projeto ("publishable key"). Sozinha ela NÃO
+      # deixa gravar nada: a função exige também o token abaixo.
+      apikey: !secret supabase_publishable_key
+      # Token exclusivo do HA (gerado no Supabase, guardado só aqui).
+      x-ingest-token: !secret supabase_ingest_token
+      Content-Type: application/json
+      Prefer: return=minimal
+    payload: '{"leituras": {{ leituras | to_json }}}'
+    timeout: 20
