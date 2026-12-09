@@ -1,5 +1,7 @@
 # Biotério IoT — monitoramento de temperatura e umidade
 
+[![DOI](https://zenodo.org/badge/github/1490280596.svg)](https://doi.org/10.5281/zenodo.25024687)
+
 Sistema de monitoramento das salas de criação de insetos (*Aedes aegypti*, *Aedes aegypti* com *Wolbachia* e *Rhodnius prolixus*) do Laboratório de Bioquímica de Artrópodes Hematófagos, Instituto de Bioquímica Médica Leopoldo de Meis (IBqM-LM/UFRJ).
 
 Produto técnico do Mestrado Profissional em Ensino, Gestão e Difusão em Biociências (MP-EGeD).
@@ -61,6 +63,9 @@ Nenhum segredo fica no repositório: o token do HA e a senha do banco ficam só 
 ## Como citar
 
 Use o botão **"Cite this repository"** do GitHub (gerado a partir de `CITATION.cff`) e indique a versão usada.
+
+- DOI de todas as versões (sempre aponta para a mais recente): [10.5281/zenodo.25024687](https://doi.org/10.5281/zenodo.25024687)
+- DOI da versão 1.0.1: [10.5281/zenodo.25024688](https://doi.org/10.5281/zenodo.25024688)
 
 ## Limitações conhecidas
 

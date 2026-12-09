@@ -5,6 +5,14 @@ type: software
 version: "1.0.1"
 date-released: "2026-12-09"
 license: MIT
+doi: "10.5281/zenodo.25024687"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25024687"
+    description: "DOI de todas as versões (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25024688"
+    description: "DOI da versão 1.0.1"
 repository-code: "https://github.com/charlion/bioterio-iot"
 url: "https://charlion.github.io/bioterio-iot/"
 authors:
