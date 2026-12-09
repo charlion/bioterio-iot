@@ -78,6 +78,10 @@ create table if not exists privado.tokens_ingestao (
   ativo      boolean not null default true,
   criado_em  timestamptz not null default now()
 );
+-- Segunda camada: RLS ligado e nenhuma política = ninguém lê pela API,
+-- mesmo que o schema "privado" seja exposto por engano. A função
+-- registrar_leituras (security definer, dona da tabela) não é afetada.
+alter table privado.tokens_ingestao enable row level security;
 
 -- Gera um token novo, guarda o hash e MOSTRA o token uma única vez.
 -- Uso (no SQL Editor):  select privado.novo_token('home-assistant');
